@@ -1,0 +1,67 @@
+name: Publish historical rates
+
+# Publishes the historical prison-phone-rate table (the "Master Historical
+# Prison Telecom Rate Sheet" Google Sheet, pushed here by its Apps Script) to
+# the telecom-rate-map GCS buckets.
+#
+#   push to dev  -> dev project  (telecom-rate-map-dev)   gs://telecom-rate-map-dev-map-data
+#   push to main -> prod project (stone-album-509313-g9)  gs://stone-album-509313-g9-map-data
+#
+# The Google Sheet only ever commits to `dev`. Promote to prod by merging
+# dev -> main in GitHub; that push fires publish-prod below.
+#
+# Mirrors the auth convention of Worth-Rises/telecom-data-pipeline: GitHub
+# Environments `dev`/`prod`, each holding a GCP_SA_KEY_* service-account JSON.
+on:
+  push:
+    branches: [dev, main]
+    paths:
+      - 'historical/historical-rates.csv'
+  workflow_dispatch:   # also runnable by hand from the Actions tab
+
+env:
+  SOURCE: historical/historical-rates.csv
+  OBJECT: historical-rates.csv
+
+jobs:
+  publish-dev:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate CSV
+        run: |
+          test -f "$SOURCE" || { echo "ERROR: missing $SOURCE"; exit 1; }
+          head -1 "$SOURCE" | grep -q '^State,' || { echo "ERROR: unexpected header"; head -1 "$SOURCE"; exit 1; }
+          echo "ok: $(( $(grep -c . "$SOURCE") - 1 )) data rows"
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY_DEV }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Upload to dev bucket
+        run: |
+          gcloud storage cp "$SOURCE" "gs://telecom-rate-map-dev-map-data/$OBJECT" \
+            --cache-control="public,max-age=300" --project telecom-rate-map-dev
+          echo "Published https://storage.googleapis.com/telecom-rate-map-dev-map-data/$OBJECT"
+
+  publish-prod:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate CSV
+        run: |
+          test -f "$SOURCE" || { echo "ERROR: missing $SOURCE"; exit 1; }
+          head -1 "$SOURCE" | grep -q '^State,' || { echo "ERROR: unexpected header"; head -1 "$SOURCE"; exit 1; }
+          echo "ok: $(( $(grep -c . "$SOURCE") - 1 )) data rows"
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY_PROD }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Upload to prod bucket
+        run: |
+          gcloud storage cp "$SOURCE" "gs://stone-album-509313-g9-map-data/$OBJECT" \
+            --cache-control="public,max-age=300" --project stone-album-509313-g9
+          echo "Published https://storage.googleapis.com/stone-album-509313-g9-map-data/$OBJECT"

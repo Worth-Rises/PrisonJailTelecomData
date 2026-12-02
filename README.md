@@ -5,7 +5,7 @@ To see a heatmap representation of the current datasets, visit the [prison telec
 
 ## The Data
 
-You can download the CSV's with the latest rate data [here](https://github.com/Worth-Rises/PrisonJailTelecomData/tree/dev/2026/11-30-26).
+You can download the CSV's with the latest rate data [here](https://github.com/Worth-Rises/PrisonJailTelecomData/tree/dev/2026/11-16-26).
 
 To save a file: click on any file with a `.csv` extension, and in the upper right-hand corner, select "Copy raw contents". You can then paste into a Google Sheet, text file, or Excel. Or, from the upper right-hand menu, select "Raw", which takes you to a url ending in `.csv`. Use "Command + S" while viewing this page to save this file as a `.csv` extension.
 
@@ -19,7 +19,7 @@ If multiple vendors reported a contract with a single agency, we confirmed the a
 
 There is also a known subset of counties that send people to regional or state facilities, and thus have no county-level facility in the initial dataset. These counties are added to the final dataset with a county-level agency classification, where the corresponding regional or state-level facility prices are copied for each county. This way, we can see the price that an incarcerated person will pay if they are processed by any of these counties.
 
-Both in-state and out-of-state rates are collected and reported in the final datasets. As of the 2026-11-30 release, rates are reported as **per-minute** rates (`in_state_rate_per_min`, `out_state_rate_per_min`); earlier folders list the price of a 15-minute call.
+Both in-state and out-of-state rates are collected and reported in the final datasets. As of the 2026-11-16 release, rates are reported as **per-minute** rates (`in_state_rate_per_min`, `out_state_rate_per_min`); earlier folders list the price of a 15-minute call.
 
 ## Notes
 Because this data is scraped from private entities, it is updated and amended on a schedule we do not control. Our data represents telecom rates as those entities report them publicly.

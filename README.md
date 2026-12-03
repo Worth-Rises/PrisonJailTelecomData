@@ -11,7 +11,7 @@ To save a file: click on any file with a `.csv` extension, and in the upper righ
 
 The folders above represent the date when data was collected. Select a folder to view per-minute phone rates for incarcerated people at the state and county level.
 
-The datasets contain per-minute rate information from the five major telecom vendors in the prison industry: Securus, ViaPath (formerly GTL), ICSolutions, Reliance Telephone, and Pay Tel. Though vendors contract at the agency level, they report rates at a facility level. Facility rates are grouped by agency and classified as a state or county agency; independent cities are treated as counties. Jurisdictions whose current rates we can't verify are left off the map until they are confirmed.
+The datasets contain per-minute rate information from the five major telecom vendors in the prison industry: Securus, ViaPath (formerly GTL), ICSolutions, Reliance Telephone, and Pay Tel (and Smart Communications, which is not scraped but added manually to include the New Mexico Corrections Department). Though vendors contract at the agency level, they report rates at a facility level. Facility rates are grouped by agency and classified as a state or county agency; independent cities are treated as counties. Jurisdictions whose current rates we can't verify are left off the map until they are confirmed.
 
 Typically rates are consistent across the facilities in a single agency. Each jurisdiction is matched to a single facility — usually its main jail, or for states a regular state prison — and the dataset reports that facility's rates.
 
